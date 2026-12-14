@@ -192,7 +192,7 @@ ul, ol { padding: 0; list-style: none; }
 .slant:hover img { transform: scale(1.1); }
 .slant--1 img { object-position: 62% 50%; }
 .slant--2 { margin-top: 8%; margin-bottom: -8%; }
-.slant--2 img { object-position: 55% 60%; }
+.slant--2 img { object-position: 86% 60%; }
 .slant--3 img { object-position: 70% 50%; }
 .slant figcaption { position: absolute; left: 26%; bottom: 18px; font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(19,23,31,.55); backdrop-filter: blur(6px); padding: 6px 10px; border-radius: 6px; }
 .slant--1 figcaption { left: 12%; }
