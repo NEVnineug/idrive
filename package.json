@@ -1,0 +1,13 @@
+{
+  "name": "idrive-site",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Мережа автошкіл iDrive — редизайн сайту idrive.dn.ua (статичний сайт)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node tools/serve.mjs",
+    "dev": "node build.mjs && node tools/serve.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
