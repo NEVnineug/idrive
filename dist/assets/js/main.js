@@ -11,7 +11,7 @@
   let analyticsLoaded = false;
   const isDev = /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname) || location.protocol === 'file:';
   function loadAnalytics() {
-    if (analyticsLoaded || isDev || !window.IDRIVE_ANALYTICS) return;
+    if (analyticsLoaded || isDev || window.IDRIVE_PREVIEW || !window.IDRIVE_ANALYTICS) return;
     analyticsLoaded = true;
     const { gtm, ga } = window.IDRIVE_ANALYTICS;
     const add = (src) => { const s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); };
@@ -230,14 +230,18 @@
       form.classList.add('is-loading');
 
       try {
-        const res = await fetch(action, { method: 'POST', body: data, headers: { 'X-Requested-With': 'XMLHttpRequest' } });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        // Preview copy (e.g. GitHub Pages): no PHP handlers there, so nothing is sent.
+        if (window.IDRIVE_PREVIEW) await new Promise((r) => setTimeout(r, 600));
+        else {
+          const res = await fetch(action, { method: 'POST', body: data, headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        }
         track('generate_lead', { city: cityName || pageCity, category: data.get('kategoria'), intent: data.get('intent') || 'Запис на навчання', form_id: form.id });
         const success = document.createElement('div');
         success.className = 'lead-success';
         success.setAttribute('role', 'status');
         success.tabIndex = -1;
-        success.innerHTML = `<div class="lead-success__ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div><h3>Дякуємо, ${esc(name.value.trim())}!</h3><p>Заявку прийнято${cityName ? ` — автошкола iDrive (${esc(cityName)})` : ''}. Менеджер зателефонує вам найближчим часом.</p>`;
+        success.innerHTML = `<div class="lead-success__ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></div><h3>Дякуємо, ${esc(name.value.trim())}!</h3><p>Заявку прийнято${cityName ? ` — автошкола iDrive (${esc(cityName)})` : ''}. Менеджер зателефонує вам найближчим часом.</p>${window.IDRIVE_PREVIEW ? '<p class="lead-success__demo">Демо-версія сайту: заявку не надіслано.</p>' : ''}`;
         Array.from(form.children).forEach((c) => (c.hidden = true));
         form.appendChild(success);
         success.focus();

@@ -28,6 +28,12 @@ tools/optimize_images.py  конвертація оригінальних зоб
 
 Тексти, телефони та ціни редагуються лише в `src/data/*.mjs`. Після змін запустіть `npm run build`.
 
+## Превʼю на GitHub Pages
+
+Workflow `.github/workflows/static.yml` при кожному push у гілку збирає превʼю (`BASE_PATH=/idrive/ node build.mjs`) і публікує його на https://nevnineug.github.io/idrive/.
+Превʼю-збірка має `noindex`, вимкнену аналітику, а форми працюють у демо-режимі: показують стан успіху, але нічого не надсилають, бо PHP-обробників на Pages немає.
+Закомічений `dist/` — це бойова збірка для idrive.dn.ua.
+
 ## Деплой
 
 1. Залийте вміст `dist/` у корінь сайту.
